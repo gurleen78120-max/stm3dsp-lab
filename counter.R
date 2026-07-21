@@ -17,6 +17,15 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   # TODO: Create reactiveVal to store the count
+  server <- function(input, output, session) {
+    # Create reactiveVal to store the count
+    counter <- reactiveVal(0)
+    
+    # Render the current count
+    output$count <- renderText({
+      counter()
+    })
+  }
   
   # TODO: Define an observer to update count based on button clicks
   
