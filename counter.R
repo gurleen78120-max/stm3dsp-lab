@@ -5,7 +5,7 @@ ui <- fluidPage(
   
   sidebarLayout(
     sidebarPanel(
-      actionButton("inc", "Increment"),
+      actionButton("inc", "Increment")
     ),
     
     mainPanel(
@@ -17,20 +17,20 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   # TODO: Create reactiveVal to store the count
-  server <- function(input, output, session) {
-    # Create reactiveVal to store the count
-    counter <- reactiveVal(0)
-    
-    # Render the current count
-    output$count <- renderText({
-      counter()
-    })
-  }
+  # Create reactiveVal to store the count
+  counter <- reactiveVal(0)
   
   # TODO: Define an observer to update count based on button clicks
+  # Define an observer to update count based on button clicks
+  observeEvent(input$inc, {
+    counter(counter() + 1)
+  })
   
   # TODO: Render the current count
+  # Render the current count
+  output$count <- renderText({
+    counter()
+  })
 }
-
 
 shinyApp(ui, server)
