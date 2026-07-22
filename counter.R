@@ -5,6 +5,7 @@ ui <- fluidPage(
   
   sidebarLayout(
     sidebarPanel(
+      numericInput("step", "Increment/decrement amount:", value = 1, min = 1),
       actionButton("inc", "Increment"),
       actionButton("dec", "Decrement"),
       actionButton("reset", "Reset")
@@ -25,12 +26,12 @@ server <- function(input, output, session) {
   # TODO: Define an observer to update count based on button clicks
   # Define an observer to update count based on button clicks
   observeEvent(input$inc, {
-    counter(counter() + 1)
+    counter(counter() + input$step)
   })
   
   # Define an observer to decrease count when Decrement is clicked
   observeEvent(input$dec, {
-    counter(counter() - 1)
+    counter(counter() - input$step)
   })
   
   # Define an observer to reset count to 0 when Reset is clicked
