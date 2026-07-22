@@ -30,8 +30,10 @@ server <- function(input, output, session) {
   })
   
   # Define an observer to decrease count when Decrement is clicked
+  # Prevent the counter from going below zero
   observeEvent(input$dec, {
-    counter(counter() - input$step)
+    new_value <- counter() - input$step
+    counter(max(0, new_value))
   })
   
   # Define an observer to reset count to 0 when Reset is clicked
