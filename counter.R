@@ -8,7 +8,10 @@ ui <- fluidPage(
       numericInput("step", "Increment/decrement amount:", value = 1, min = 1),
       actionButton("inc", "Increment"),
       actionButton("dec", "Decrement"),
-      actionButton("reset", "Reset")
+      actionButton("reset", "Reset"),
+      
+      numericInput("set_value", "Set count to:", value = 0),
+      actionButton("set", "Set")
     ),
     
     mainPanel(
@@ -39,6 +42,11 @@ server <- function(input, output, session) {
   # Define an observer to reset count to 0 when Reset is clicked
   observeEvent(input$reset, {
     counter(0)
+  })
+  
+  # Define an observer to set the count to a specific value when Set is clicked
+  observeEvent(input$set, {
+    counter(input$set_value)
   })
   
   # TODO: Render the current count
